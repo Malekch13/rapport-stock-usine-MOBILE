@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport Stock Usine SACOMI - ZTE/Nubia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+        
+    <style>
+        /* --- 1. Global Reset & Typography --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f0f2f5; /* Gris clair moderne */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            padding: 15px;
+            max-width: 600px; 
+            margin: 0 auto;
+        }
+
+        /* --- 2. En-tête (Header) Concentré --- */
+        .header {
+            background: linear-gradient(135deg, #388e3c 0%, #66bb6a 100%); /* Dégradé vert pour l'usine */
+            color: white;
+            padding: 30px 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .logo-container img {
+            max-height: 50px;
+            width: auto;
+            margin-right: 15px;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.4));
+        }
+
+        .header h1 {
+            font-size: 1.8em;
+            margin-bottom: 3px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+        
+        .header p {
+            font-weight: 300;
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+
+        /* --- 3. Sections du Formulaire (Cartes Pures) --- */
+        .section-card {
+            background-color: white;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-left: 8px solid #388e3c; /* Vert pour Stock Usine */
+            transition: box-shadow 0.3s;
+        }
+        
+        .section-card:hover {
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            color: #388e3c; /* Vert pour Stock Usine */
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+            font-size: 1em;
+            color: #4CAF50; 
+        }
+
+        .section-card p {
+            font-size: 0.9em;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        /* --- 4. Groupes d'Entrée (Détails) --- */
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #555;
+            font-size: 0.9em;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: #388e3c; /* Focus vert */
+            outline: none;
+            box-shadow: 0 0 5px rgba(56, 142, 60, 0.3);
+        }
+
+        /* Date feature */
+        .unique-feature {
+            background-color: #e8f5e9; /* Vert très clair */
+            color: #388e3c;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* --- 5. Cartes des Modèles (Mobile-Friendly) --- */
+        .inventory-grid {
+            display: flex;
+            flex-direction: column; /* Une seule colonne par défaut */
+            gap: 15px;
+        }
+        
+        @media (min-width: 450px) {
+            .inventory-grid {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+            .model-card {
+                width: 48%; /* Deux colonnes */
+            }
+        }
+        
+        .model-card {
+            background-color: #e8f5e9; /* Fond vert clair pour le stock usine */
+            padding: 15px;
+            border: 1px solid #c8e6c9;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .model-card img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            margin-bottom: 8px;
+            border-radius: 5px;
+        }
+
+        .model-card h3 {
+            font-size: 1em;
+            color: #1b5e20; /* Vert très foncé */
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .model-card input[type="number"] {
+            /* Input de quantité visible et central */
+            font-size: 1.6em;
+            padding: 8px;
+            text-align: center;
+            font-weight: 900;
+            max-width: 80px;
+            margin: 0 auto;
+            border-color: #66bb6a;
+            color: #1b5e20; /* Vert très foncé pour les chiffres */
+            border-width: 2px;
+            background-color: white;
+        }
+
+        /* --- 6. Bouton d'Envoi WhatsApp --- */
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #25d366; /* Vert WhatsApp Officiel */
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background-color 0.3s, transform 0.1s;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+        }
+
+        .submit-btn:hover {
+            background-color: #1fad55;
+        }
+
+        .submit-btn:active {
+            transform: translateY(2px);
+        }
+
+        /* --- 7. Confirmation Message --- */
+        .confirmation-message {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f5e9;
+            color: #1b5e20;
+            border: 1px solid #a5d6a7;
+            border-radius: 8px;
+            font-weight: 500;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo-container">
+            <img src="https://sacomi.com/wp-content/uploads/2024/02/SACOMI-LOGO-1.png" alt="Logo SACOMI">
+            <h1>Stock Usine - Produit Fini</h1>
+        </div>
+        <p>Rapport d'inventaire ZTE & Nubia (Usine seulement).</p>
+    </header>
+
+    <main class="container">
+        
+        <section class="section-card">
+            <h2><i class="fas fa-user-tag"></i> Vos Informations</h2>
+            <div class="input-group">
+                <label for="commercial_name">Nom du Commercial :</label>
+                <input type="text" id="commercial_name" name="commercial_name" required placeholder="Ex: Ali Dupont">
+            </div>
+            <div class="unique-feature">
+                <p>Inventaire initié le : <span id="current_datetime"></span></p>
+            </div>
+        </section>
+        
+        <hr style="border: none; margin: 30px 0;">
+
+        <section class="section-card" id="finished_product_stock">
+            <h2><i class="fas fa-warehouse"></i> Stock Produit Fini (Unités)</h2>
+            <p>Veuillez entrer le nombre d'unités de chaque modèle disponible en stock Usine.</p>
+            <div class="inventory-grid">
+            
+                <div class="model-card">
+                    <img src="https://media.zid.store/thumbs/b74f2313-1275-4caa-abca-b5ece66cb8bd/2b3ad849-ed5f-449f-9b99-a72a7a96915d-thumbnail-1000x1000-70.jpg" alt="ZTE A35E">
+                    <h3>ZTE A35E 🆕</h3>
+                    <input type="number" id="usine_zte_a35e" name="usine_zte_a35e" min="0" value="0" inputmode="numeric">
+                </div>
+                
+                <div class="model-card">
+                    <img src="https://www.ooredoo.dz/o/commerce-media/accounts/-1/images/2958188?download=false" alt="ZTE A35">
+                    <h3>ZTE A35 🌟</h3>
+                    <input type="number" id="usine_zte_a35" name="usine_zte_a35" min="0" value="0" inputmode="numeric">
+                </div>
+
+                <div class="model-card">
+                    <img src="https://mob4g.com/wp-content/uploads/2024/10/ZTE-Blade-A55.webp" alt="ZTE A55">
+                    <h3>ZTE A55 📱</h3>
+                    <input type="number" id="usine_zte_a55" name="usine_zte_a55" min="0" value="0" inputmode="numeric">
+                </div>
+
+                <div class="model-card">
+                    <img src="https://mob4g.com/wp-content/uploads/2024/10/ZTE-Nubia-Music-2.webp" alt="Nubia Music">
+                    <h3>Nubia Music 🎵</h3>
+                    <input type="number" id="usine_nubia_music" name="usine_nubia_music" min="0" value="0" inputmode="numeric">
+                </div>
+
+                <div class="model-card">
+                    <img src="https://www.ooredoo.dz/o/commerce-media/accounts/-1/images/2957615?download=false" alt="Nubia V60 Design">
+                    <h3>Nubia V60 Design ✨</h3>
+                    <input type="number" id="usine_nubia_v60" name="usine_nubia_v60" min="0" value="0" inputmode="numeric">
+                </div>
+                
+                <div class="model-card" style="visibility: hidden; background: none; border: none; box-shadow: none;"></div>
+            </div>
+        </section>
+
+        <button id="submit_inventory" class="submit-btn">
+            🟢 ENVOYER RAPPORT USINE PAR WHATSAPP
+        </button>
+
+        <div id="confirmation_message" class="confirmation-message" style="display: none;">
+            <p><i class="fas fa-check-circle"></i> Rapport Usine préparé avec succès pour <strong id="commercial_name_display"></strong> ! Vous êtes redirigé vers WhatsApp.</p>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Afficher la date et l'heure actuelles
+            const datetimeElement = document.getElementById('current_datetime');
+            const now = new Date();
+            const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+            const timeOptions = { hour: '2-digit', minute: '2-digit' }; 
+            const dateStr = now.toLocaleDateString('fr-FR', dateOptions);
+            const timeStr = now.toLocaleTimeString('fr-FR', timeOptions);
+            datetimeElement.textContent = dateStr + ' à ' + timeStr;
+
+            // Définition des modèles (UNIQUES)
+            const models = [
+                { id: 'zte_a35e', name: 'ZTE A35E 🆕' },
+                { id: 'zte_a35', name: 'ZTE A35 🌟' },
+                { id: 'zte_a55', name: 'ZTE A55 📱' },
+                { id: 'nubia_music', name: 'NUBIA MUSIC 🎵' },
+                { id: 'nubia_v60', name: 'NUBIA V60 DESIGN ✨' }
+            ];
+
+            // 2. Gérer le clic sur le bouton d'envoi
+            document.getElementById('submit_inventory').addEventListener('click', function() {
+                // Collecte des données de base
+                const commercialName = document.getElementById('commercial_name').value.trim();
+
+                // Validation simple
+                if (!commercialName) {
+                    alert("⚠️ Veuillez remplir votre Nom Commercial avant de préparer l'envoi.");
+                    return;
+                }
+                
+                // Collecte du stock Usine
+                const usineStock = {};
+                let totalStock = 0;
+                models.forEach(model => {
+                    const element = document.getElementById(`usine_${model.id}`);
+                    const quantity = parseInt((element && element.value) || '0');
+                    usineStock[model.name] = (quantity >= 0) ? quantity.toString() : '0';
+                    totalStock += quantity;
+                });
+                
+                // ----------------------------------------------------
+                // 3. CONSTRUCTION DU MESSAGE WHATSAPP FORMATÉ SIMPLIFIÉ
+                // ----------------------------------------------------
+                
+                let message = `*🏭 RAPPORT STOCK PRODUIT FINI USINE* 🚀\n\n`;
+                
+                // Informations d'identification
+                message += `*COMMERCIAL :* ${commercialName}\n`;
+                message += `*DATE & HEURE :* ${dateStr} à ${timeStr}\n\n`;
+                
+                // Détails du stock Usine
+                message += `--- *DÉTAIL STOCK USINE* ---\n`;
+                for (const [name, quantity] of Object.entries(usineStock)) {
+                    message += `${name} : *${quantity}* unité(s)\n`;
+                }
+                
+                message += `\n*TOTAL UNITES :* ${totalStock} unités\n\n`;
+                
+                message += `_Rapport généré par l'outil mobile SACOMI._`;
+
+                // Encodage du message
+                const encodedMessage = encodeURIComponent(message);
+
+                // URL WhatsApp (sans numéro prédéfini)
+                const whatsappURL = `whatsapp://send?text=${encodedMessage}`;
+
+                // Affichage du message de confirmation
+                const confirmationMessage = document.getElementById('confirmation_message');
+                const commercialNameDisplay = document.getElementById('commercial_name_display');
+                commercialNameDisplay.textContent = commercialName; 
+                confirmationMessage.style.display = 'block';
+
+                // Redirection vers WhatsApp après 700ms
+                setTimeout(() => {
+                    window.location.href = whatsappURL;
+                }, 700); 
+
+                this.disabled = true; 
+                this.textContent = "✅ ENVOI EN COURS...";
+            });
+        });
+    </script>
+</body>
+</html>
